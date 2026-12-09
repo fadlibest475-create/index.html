@@ -3,12 +3,12 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>LIX STORE - Top Up Free Fire!</title>
+<title>LIX STORE</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;700;800&display=swap');
 *{margin:0;padding:0;box-sizing:border-box}
 body{
-  background: linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #312e81 100%);
+  background: linear-gradient(145deg, #05070f 0%, #0b1020 45%, #120f25 100%);
   background-attachment: fixed;
   font-family:'Plus Jakarta Sans',sans-serif;
   color:#fff;
@@ -17,8 +17,8 @@ body{
 body::before{
   content:""; position:fixed; inset:0;
   background:
-    radial-gradient(circle at 15% 20%, rgba(99, 102, 241, .35) 0%, transparent 45%),
-    radial-gradient(circle at 85% 80%, rgba(236, 72, 153, .25) 0%, transparent 45%);
+    radial-gradient(circle at 12% 15%, rgba(99, 102, 241, .18) 0%, transparent 42%),
+    radial-gradient(circle at 88% 85%, rgba(236, 72, 153, .12) 0%, transparent 42%);
   pointer-events:none;
 }
 
@@ -37,25 +37,25 @@ header{
 }
 .header-text h1{
   font-size:48px; font-weight:800; letter-spacing:2px;
-  text-shadow:0 6px 30px rgba(99, 102, 241, .5);
+  text-shadow:0 0 40px rgba(99, 102, 241, .65);
 }
 @media(min-width:700px){ .header-text h1{font-size:64px} }
 .header-text p{
   display:inline-block; margin-top:14px;
-  background:rgba(255,255,255,.12);
-  backdrop-filter:blur(20px); -webkit-backdrop-filter:blur(20px);
-  border:1px solid rgba(255,255,255,.25);
+  background:rgba(255,255,255,.06);
+  backdrop-filter:blur(24px); -webkit-backdrop-filter:blur(24px);
+  border:1px solid rgba(255,255,255,.35);
   padding:10px 22px; border-radius:999px;
   font-weight:700; font-size:15px;
-  box-shadow:0 10px 30px rgba(0,0,0,.2);
+  box-shadow:0 0 25px rgba(99, 102, 241, .25);
 }
 .header-circle-img{
   width:120px;
   height:120px;
   border-radius:50%;
   object-fit:cover;
-  border:3px solid rgba(255,255,255,0.35);
-  box-shadow:0 8px 25px rgba(99, 102, 241, 0.45);
+  border:3px solid rgba(255,255,255,.45);
+  box-shadow:0 0 35px rgba(99, 102, 241, .55);
 }
 @media(min-width:700px){
   .header-circle-img{
@@ -68,33 +68,32 @@ header{
 /* BANNER GLASS ELEGAN */
 .banner-link{
   display:block; text-decoration:none; margin:18px;
-  border-radius:28px; overflow:hidden; position:relative; z-index:1;
-  background:rgba(255,255,255,.10);
-  backdrop-filter:blur(20px); -webkit-backdrop-filter:blur(20px);
-  border:1px solid rgba(255,255,255,.22);
-  box-shadow:0 20px 50px rgba(0,0,0,.25);
+  border-radius:32px; overflow:hidden; position:relative; z-index:1;
+  background:rgba(255,255,255,.05);
+  backdrop-filter:blur(24px); -webkit-backdrop-filter:blur(24px);
+  border:1px solid rgba(255,255,255,.30);
+  box-shadow:0 0 45px rgba(0,0,0,.45);
 }
-.banner-link img{width:100%; height:190px; object-fit:cover; display:block; opacity:.92}
+.banner-link img{width:100%; height:190px; object-fit:cover; display:block; opacity:.85}
 @media(min-width:700px){ .banner-link img{height:300px} }
 .banner-text{
   position:absolute; bottom:0; left:0; right:0;
-  background:linear-gradient(transparent, rgba(15, 23, 42, .85));
+  background:linear-gradient(transparent, rgba(5, 7, 15, .92));
   color:#fff; padding:50px 20px 20px;
 }
-.banner-text b{font-size:26px; line-height:1.2; display:block}
 .banner-text span{
   display:inline-block; margin-top:10px;
   background:linear-gradient(135deg,#6366f1,#ec4899);
   color:#fff; padding:8px 16px;
   border-radius:999px; font-size:13px; font-weight:800;
-  box-shadow:0 6px 20px rgba(99, 102, 241,.4);
+  box-shadow:0 0 25px rgba(99, 102, 241,.55);
 }
 
 .marquee{
-  background:rgba(255,255,255,.10);
-  backdrop-filter:blur(20px); -webkit-backdrop-filter:blur(20px);
-  border-top:1px solid rgba(255,255,255,.20);
-  border-bottom:1px solid rgba(255,255,255,.20);
+  background:rgba(255,255,255,.04);
+  backdrop-filter:blur(24px); -webkit-backdrop-filter:blur(24px);
+  border-top:1px solid rgba(255,255,255,.25);
+  border-bottom:1px solid rgba(255,255,255,.25);
   overflow:hidden; white-space:nowrap; padding:12px;
   font-weight:700; font-size:14px; position:relative; z-index:1;
 }
@@ -105,62 +104,65 @@ header{
 .kategori h2{
   font-size:24px; font-weight:800; margin:32px 0 18px;
   display:flex; align-items:center; gap:12px;
+  text-shadow:0 0 25px rgba(99, 102, 241, .45);
 }
 .kategori h2::after{content:""; flex:1; height:1px; background:linear-gradient(90deg,#6366f1,transparent)}
 
 /* GRID : HP = 2, LAYAR LEBIH BESAR = 3 PER BARIS !! */
-.grid{display:grid; grid-template-columns:repeat(2,1fr); gap:20px}
+.grid{display:grid; grid-template-columns:repeat(2,1fr); gap:16px}
 @media(min-width:600px){ .grid{grid-template-columns:repeat(3,1fr)} }
 
-/* CARD KACA ELEGAN */
+/* CARD KACA ELEGAN (SUDAH DIPERKECIL) */
 .card{
-  background:rgba(255,255,255,.12);
-  backdrop-filter:blur(22px); -webkit-backdrop-filter:blur(22px);
-  border:1px solid rgba(255,255,255,.25);
+  background:rgba(255,255,255,.06);
+  backdrop-filter:blur(26px); -webkit-backdrop-filter:blur(26px);
+  border:1px solid rgba(255,255,255,.32);
   border-radius:26px; overflow:hidden;
-  box-shadow:0 16px 40px rgba(0,0,0,.22);
+  box-shadow:0 0 45px rgba(0,0,0,.45);
   position:relative;
-  transition:.3s ease;
+  transition:.4s ease;
 }
-.card:hover{transform:translateY(-6px); box-shadow:0 22px 55px rgba(99, 102, 241,.35)}
+.card:hover{transform:translateY(-6px); box-shadow:0 0 50px rgba(99, 102, 241,.45)}
 .card .badge{
-  position:absolute; top:14px; left:14px;
+  position:absolute; top:10px; left:10px;
   background:linear-gradient(135deg,#6366f1,#ec4899);
   color:#fff;
-  padding:6px 12px; font-size:12px; font-weight:800;
+  padding:5px 10px; font-size:11px; font-weight:800;
   border-radius:999px; z-index:2;
-  box-shadow:0 6px 18px rgba(0,0,0,.25);
+  box-shadow:0 0 25px rgba(99, 102, 241,.55);
 }
-.card img{width:100%; height:150px; object-fit:cover}
-.card-body{padding:16px}
-.card-body h3{font-size:16px; line-height:1.35; min-height:44px; font-weight:800}
-.harga{margin:12px 0}
-.harga b{font-size:22px; display:block; color:#a5b4fc}
+.card img{width:100%; height:120px; object-fit:cover; opacity:.88}
+.card-body{padding:13px}
+.card-body h3{font-size:14px; line-height:1.35; min-height:38px; font-weight:800; text-shadow:0 0 15px rgba(255,255,255,.2)}
+.harga{margin:9px 0}
+.harga b{font-size:19px; display:block; color:#a5b4fc; text-shadow:0 0 20px rgba(165, 180, 252, .45)}
 .stok{
-  font-size:12px; font-weight:700;
-  background:rgba(16, 185, 129,.22);
+  font-size:11px; font-weight:700;
+  background:rgba(16, 185, 129,.14);
   border:1px solid rgba(16, 185, 129,.45);
-  padding:5px 12px; border-radius:999px; display:inline-block;
+  padding:4px 10px; border-radius:999px; display:inline-block;
+  box-shadow:0 0 15px rgba(16, 185, 129, .25);
 }
 .btn-beli{
   display:block; text-align:center;
   background:linear-gradient(135deg,#6366f1,#ec4899);
   color:#fff;
-  padding:14px; margin-top:14px;
+  padding:11px; margin-top:11px;
   font-weight:800; text-decoration:none;
-  border-radius:18px; font-size:15px;
-  box-shadow:0 8px 22px rgba(99, 102, 241,.35);
+  border-radius:16px; font-size:14px;
+  box-shadow:0 0 30px rgba(99, 102, 241,.55);
   transition:0.2s;
 }
 .btn-beli:active{transform:scale(.96)}
 footer{
   text-align:center; padding:35px 18px; margin-top:45px;
-  background:rgba(255,255,255,.08);
-  backdrop-filter:blur(22px); -webkit-backdrop-filter:blur(22px);
-  border-top:1px solid rgba(255,255,255,.18);
+  background:rgba(255,255,255,.03);
+  backdrop-filter:blur(26px); -webkit-backdrop-filter:blur(26px);
+  border-top:1px solid rgba(255,255,255,.22);
   position:relative; z-index:1;
+  box-shadow:0 0 40px rgba(0,0,0,.4);
 }
-footer a{color:#a5b4fc; font-weight:800; text-decoration:none}
+footer a{color:#a5b4fc; font-weight:800; text-decoration:none; text-shadow:0 0 15px rgba(165, 180, 252, .4)}
 </style>
 </head>
 <body>
@@ -168,35 +170,28 @@ footer a{color:#a5b4fc; font-weight:800; text-decoration:none}
 <header>
   <div class="header-text">
     <h1>LIX STORE</h1>
-    <p>✨ TOP UP FREE FIRE PALING MURAH ✨</p>
+    <p>✨ APK JESTER PREMIUM PALING MURAH ✨</p>
   </div>
-  <!-- ✅ GAMBAR LINGKARAN SUDAH DIGANTI !! -->
   <img class="header-circle-img" src="https://drive.google.com/thumbnail?id=1gF0yzlMfErXHrpT6jv_PBxneAFVNI9So" alt="Logo Bulat">
 </header>
 
-<a class="banner-link" href="https://fadli.simuru.site/" target="_blank">
-<img src="https://images.unsplash.com/photo-1607082348824-0a96f2a4b9da?w=1200" alt="Promo Lix Store">
+<a class="banner-link" href="https://whatsapp.com/channel/0029Vb9JDkFJP2159sTKdo1q" target="_blank">
+<img src="https://drive.google.com/thumbnail?id=1TDIoj_UajuT-D78CgbcjXTxKw1-IuJ1y&sz=w1000" alt="Promo Lix Store">
 <div class="banner-text">
-<b>Butuh Follower & Like? Klik di sini!</b>
-<span>KLIK BANNER INI → FADLI.SIMURU.SITE</span>
+<span>KLIK BANNER INI UNTUK MASUK SALURAN</span>
 </div>
 </a>
 
-<div class="marquee"><span>✨ FREE FIRE MURAH • PROSES 1 MENIT • RESMI & AMAN • ADMIN FAST RESPON • APK PREMIUM READY • ✨</span></div>
+<div class="marquee"><span>✨ APK JESTER MURAH • PROSES CEPAT • RESMI & AMAN • ADMIN FAST RESPON • ✨</span></div>
 
 <div class="kategori">
-<h2>🔥 APK PREMIUM</h2>
+<h2>🔥 Apk Jester Project</h2>
 <div class="grid" id="etalase-baru"></div>
 </div>
 
-<div class="kategori">
-<h2>🔥 ETALASE FREE FIRE</h2>
-<div class="grid" id="etalase-ff"></div>
-</div>
-
 <footer>
-<h2 style="font-size:24px; font-weight:800">Butuh yang lain? Chat aja!</h2>
-<p style="margin-top:12px; font-size:15px; opacity:.9">Admin Fast Respon 24 Jam • <a href="https://wa.me/6285152501685">Chat WhatsApp</a></p>
+<h2 style="font-size:24px; font-weight:800; text-shadow:0 0 25px rgba(99, 102, 241, .45)">Butuh yang lain? Chat aja!</h2>
+<p style="margin-top:12px; font-size:15px; opacity:.9">Admin Fast Respon 24 Jam • <a href="https://wa.me/6285152501685">Hubungi Admin Sekarang</a></p>
 <p style="margin-top:18px; font-size:13px; opacity:.6">© 2026 LIX STORE</p>
 </footer>
 
@@ -204,24 +199,18 @@ footer a{color:#a5b4fc; font-weight:800; text-decoration:none}
 const WA = "6285152501685";
 
 const produkBaru = [
-{ nama:"Apk Jester | Premium Permanen", harga:"Rp 5.000", badge:"BEST SELLER", img:"https://drive.google.com/thumbnail?id=1OESDvxeDTgNxoJOe3r4AXXzgD0HD7vT3&sz=w500", stok:"● Ready"},
+{ nama:"Apk Jester | Premium Permanen", harga:"Rp 5.000", badge:"MURAH", img:"https://drive.google.com/thumbnail?id=1OESDvxeDTgNxoJOe3r4AXXzgD0HD7vT3&sz=w500", stok:"● Ready"},
 { nama:"Apk Jester | Reseller Permanen", harga:"Rp 8.000", badge:"BEST SELLER", img:"https://drive.google.com/thumbnail?id=1OESDvxeDTgNxoJOe3r4AXXzgD0HD7vT3&sz=w500", stok:"● Ready"},
-];
-
-const produkFF = [
-{ nama:"Free Fire 50 DM", harga:"Rp 7.500", badge:"MURAH", img:"https://images.unsplash.com/photo-1542751371-adc38448a05e?w=500", stok:"● Ready"},
-{ nama:"Free Fire 70 DM", harga:"Rp 9.500", badge:"LARIS", img:"https://images.unsplash.com/photo-1542751371-adc38448a05e?w=500", stok:"● Ready"},
-{ nama:"Free Fire 100 DM", harga:"Rp 14.000", badge:"HEMAT", img:"https://images.unsplash.com/photo-1542751371-adc38448a05e?w=500", stok:"● Ready"},
-{ nama:"Free Fire 140 DM", harga:"Rp 18.000", badge:"BEST SELLER", img:"https://images.unsplash.com/photo-1542751371-adc38448a05e?w=500", stok:"● Ready"},
+{ nama:"Apk Jester | Co Admin Permanen", harga:"Rp 15.000", badge:"HEMAT", img:"https://drive.google.com/thumbnail?id=1OESDvxeDTgNxoJOe3r4AXXzgD0HD7vT3&sz=w500", stok:"● Ready"},
+{ nama:"Apk Jester | Admin Permanen", harga:"Rp 25.000", badge:"BARU", img:"https://drive.google.com/thumbnail?id=1OESDvxeDTgNxoJOe3r4AXXzgD0HD7vT3&sz=w500", stok:"● Ready"},
 ];
 
 function buatCard(p){
-  let pesan = encodeURIComponent(`Halo LIX STORE! 👋\nSaya mau order:\n\n📦 Produk: ${p.nama}\n💰 Harga: ${p.harga}\n\nMasih ready kak?`);
+  let pesan = encodeURIComponent(`Halo LIX STORE!\nSaya mau order:\n\n• Produk: ${p.nama}\n• Harga: ${p.harga}\n\nMasih ready kak?`);
   return `<div class="card"><div class="badge">${p.badge}</div><img src="${p.img}"><div class="card-body"><h3>${p.nama}</h3><div class="harga"><b>${p.harga}</b></div><span class="stok">${p.stok}</span><a class="btn-beli" target="_blank" href="https://wa.me/${WA}?text=${pesan}">BELI SEKARANG 💬</a></div></div>`;
 }
 
 document.getElementById('etalase-baru').innerHTML = produkBaru.map(buatCard).join('');
-document.getElementById('etalase-ff').innerHTML = produkFF.map(buatCard).join('');
 </script>
 </body>
 </html>
