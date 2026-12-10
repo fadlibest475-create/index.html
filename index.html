@@ -3,214 +3,74 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>LIX STORE</title>
+<title>Sedang Maintenance</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;700;800&display=swap');
 *{margin:0;padding:0;box-sizing:border-box}
 body{
-  background: linear-gradient(145deg, #05070f 0%, #0b1020 45%, #120f25 100%);
-  background-attachment: fixed;
+  background: linear-gradient(135deg, #0f172a, #1e293b, #312e81);
+  min-height:100vh;
   font-family:'Plus Jakarta Sans',sans-serif;
   color:#fff;
-  min-height:100vh;
-}
-body::before{
-  content:""; position:fixed; inset:0;
-  background:
-    radial-gradient(circle at 12% 15%, rgba(99, 102, 241, .18) 0%, transparent 42%),
-    radial-gradient(circle at 88% 85%, rgba(236, 72, 153, .12) 0%, transparent 42%);
-  pointer-events:none;
-}
-
-/* ========== HEADER ========== */
-header{
-  padding:40px 18px 25px;
-  position:relative; z-index:1;
   display:flex;
-  justify-content:space-between;
   align-items:center;
-  gap:16px;
+  justify-content:center;
+  padding:20px;
 }
-.header-text{
-  text-align:left;
-  flex-grow:1;
+.box{
+  background:rgba(255,255,255,.12);
+  backdrop-filter:blur(30px);
+  -webkit-backdrop-filter:blur(30px);
+  border:1px solid rgba(255,255,255,.3);
+  border-radius:32px;
+  padding:40px 30px;
+  text-align:center;
+  max-width:520px;
+  width:100%;
+  box-shadow:0 20px 60px rgba(0,0,0,.4);
+  animation: muncul 1s ease;
 }
-.header-text h1{
-  font-size:48px; font-weight:800; letter-spacing:2px;
-  text-shadow:0 0 40px rgba(99, 102, 241, .65);
+@keyframes muncul{
+  from{opacity:0; transform: translateY(30px);}
+  to{opacity:1; transform: translateY(0);}
 }
-@media(min-width:700px){ .header-text h1{font-size:64px} }
-.header-text p{
-  display:inline-block; margin-top:14px;
-  background:rgba(255,255,255,.06);
-  backdrop-filter:blur(24px); -webkit-backdrop-filter:blur(24px);
-  border:1px solid rgba(255,255,255,.35);
-  padding:10px 22px; border-radius:999px;
-  font-weight:700; font-size:15px;
-  box-shadow:0 0 25px rgba(99, 102, 241, .25);
+.icon{
+  font-size:70px;
+  margin-bottom:20px;
+  animation: putar 3s linear infinite;
 }
-.header-circle-img{
-  width:120px;
-  height:120px;
-  border-radius:50%;
-  object-fit:cover;
-  border:3px solid rgba(255,255,255,.45);
-  box-shadow:0 0 35px rgba(99, 102, 241, .55);
+@keyframes putar{
+  0%{transform: rotate(0deg);}
+  100%{transform: rotate(360deg);}
 }
-@media(min-width:700px){
-  .header-circle-img{
-    width:160px;
-    height:160px;
-  }
+h1{
+  font-size:34px;
+  font-weight:800;
+  margin-bottom:14px;
+  text-shadow:0 0 40px rgba(99,102,241,.6);
 }
-
-
-/* BANNER GLASS ELEGAN */
-.banner-link{
-  display:block; text-decoration:none; margin:18px;
-  border-radius:32px; overflow:hidden; position:relative; z-index:1;
-  background:rgba(255,255,255,.05);
-  backdrop-filter:blur(24px); -webkit-backdrop-filter:blur(24px);
-  border:1px solid rgba(255,255,255,.30);
-  box-shadow:0 0 45px rgba(0,0,0,.45);
+p{
+  font-size:16px;
+  line-height:1.6;
+  opacity:.9;
+  margin-bottom:20px;
 }
-.banner-link img{width:100%; height:190px; object-fit:cover; display:block; opacity:.85}
-@media(min-width:700px){ .banner-link img{height:300px} }
-.banner-text{
-  position:absolute; bottom:0; left:0; right:0;
-  background:linear-gradient(transparent, rgba(5, 7, 15, .92));
-  color:#fff; padding:50px 20px 20px;
+.info{
+  display:inline-block;
+  background:rgba(99,102,241,.25);
+  border:1px solid rgba(99,102,241,.45);
+  padding:12px 24px;
+  border-radius:999px;
+  font-weight:700;
 }
-.banner-text span{
-  display:inline-block; margin-top:10px;
-  background:linear-gradient(135deg,#6366f1,#ec4899);
-  color:#fff; padding:8px 16px;
-  border-radius:999px; font-size:13px; font-weight:800;
-  box-shadow:0 0 25px rgba(99, 102, 241,.55);
-}
-
-.marquee{
-  background:rgba(255,255,255,.04);
-  backdrop-filter:blur(24px); -webkit-backdrop-filter:blur(24px);
-  border-top:1px solid rgba(255,255,255,.25);
-  border-bottom:1px solid rgba(255,255,255,.25);
-  overflow:hidden; white-space:nowrap; padding:12px;
-  font-weight:700; font-size:14px; position:relative; z-index:1;
-}
-.marquee span{display:inline-block; animation:jalan 20s linear infinite}
-@keyframes jalan{from{transform:translateX(100%)}to{transform:translateX(-100%)}}
-
-.kategori{padding:8px 18px; position:relative; z-index:1; max-width:1100px; margin:0 auto}
-.kategori h2{
-  font-size:24px; font-weight:800; margin:32px 0 18px;
-  display:flex; align-items:center; gap:12px;
-  text-shadow:0 0 25px rgba(99, 102, 241, .45);
-}
-.kategori h2::after{content:""; flex:1; height:1px; background:linear-gradient(90deg,#6366f1,transparent)}
-
-/* GRID : HP = 2, LAYAR LEBIH BESAR = 3 PER BARIS !! */
-.grid{display:grid; grid-template-columns:repeat(2,1fr); gap:16px}
-@media(min-width:600px){ .grid{grid-template-columns:repeat(3,1fr)} }
-
-/* CARD KACA ELEGAN (SUDAH DIPERKECIL) */
-.card{
-  background:rgba(255,255,255,.06);
-  backdrop-filter:blur(26px); -webkit-backdrop-filter:blur(26px);
-  border:1px solid rgba(255,255,255,.32);
-  border-radius:26px; overflow:hidden;
-  box-shadow:0 0 45px rgba(0,0,0,.45);
-  position:relative;
-  transition:.4s ease;
-}
-.card:hover{transform:translateY(-6px); box-shadow:0 0 50px rgba(99, 102, 241,.45)}
-.card .badge{
-  position:absolute; top:10px; left:10px;
-  background:linear-gradient(135deg,#6366f1,#ec4899);
-  color:#fff;
-  padding:5px 10px; font-size:11px; font-weight:800;
-  border-radius:999px; z-index:2;
-  box-shadow:0 0 25px rgba(99, 102, 241,.55);
-}
-.card img{width:100%; height:120px; object-fit:cover; opacity:.88}
-.card-body{padding:13px}
-.card-body h3{font-size:14px; line-height:1.35; min-height:38px; font-weight:800; text-shadow:0 0 15px rgba(255,255,255,.2)}
-.harga{margin:9px 0}
-.harga b{font-size:19px; display:block; color:#a5b4fc; text-shadow:0 0 20px rgba(165, 180, 252, .45)}
-.stok{
-  font-size:11px; font-weight:700;
-  background:rgba(16, 185, 129,.14);
-  border:1px solid rgba(16, 185, 129,.45);
-  padding:4px 10px; border-radius:999px; display:inline-block;
-  box-shadow:0 0 15px rgba(16, 185, 129, .25);
-}
-.btn-beli{
-  display:block; text-align:center;
-  background:linear-gradient(135deg,#6366f1,#ec4899);
-  color:#fff;
-  padding:11px; margin-top:11px;
-  font-weight:800; text-decoration:none;
-  border-radius:16px; font-size:14px;
-  box-shadow:0 0 30px rgba(99, 102, 241,.55);
-  transition:0.2s;
-}
-.btn-beli:active{transform:scale(.96)}
-footer{
-  text-align:center; padding:35px 18px; margin-top:45px;
-  background:rgba(255,255,255,.03);
-  backdrop-filter:blur(26px); -webkit-backdrop-filter:blur(26px);
-  border-top:1px solid rgba(255,255,255,.22);
-  position:relative; z-index:1;
-  box-shadow:0 0 40px rgba(0,0,0,.4);
-}
-footer a{color:#a5b4fc; font-weight:800; text-decoration:none; text-shadow:0 0 15px rgba(165, 180, 252, .4)}
 </style>
 </head>
 <body>
-
-<header>
-  <div class="header-text">
-    <h1>LIX STORE</h1>
-    <p>✨ APK JESTER PREMIUM PALING MURAH ✨</p>
-  </div>
-  <img class="header-circle-img" src="https://drive.google.com/thumbnail?id=1gF0yzlMfErXHrpT6jv_PBxneAFVNI9So" alt="Logo Bulat">
-</header>
-
-<a class="banner-link" href="https://whatsapp.com/channel/0029Vb9JDkFJP2159sTKdo1q" target="_blank">
-<img src="https://drive.google.com/thumbnail?id=1TDIoj_UajuT-D78CgbcjXTxKw1-IuJ1y&sz=w1000" alt="Promo Lix Store">
-<div class="banner-text">
-<span>KLIK BANNER INI UNTUK MASUK SALURAN</span>
+<div class="box">
+<div class="icon">⚙️</div>
+<h1>Sedang Maintenance</h1>
+<p>Website ini sedang dalam perbaikan dan pengembangan. Kami akan kembali secepat mungkin dengan tampilan dan fitur yang lebih baik!</p>
+<div class="info">Tunggu sebentar ya 🙏</div>
 </div>
-</a>
-
-<div class="marquee"><span>✨ APK JESTER MURAH • PROSES CEPAT • RESMI & AMAN • ADMIN FAST RESPON • ✨</span></div>
-
-<div class="kategori">
-<h2>🔥 Apk Jester Project</h2>
-<div class="grid" id="etalase-baru"></div>
-</div>
-
-<footer>
-<h2 style="font-size:24px; font-weight:800; text-shadow:0 0 25px rgba(99, 102, 241, .45)">Butuh yang lain? Chat aja!</h2>
-<p style="margin-top:12px; font-size:15px; opacity:.9">Admin Fast Respon 24 Jam • <a href="https://wa.me/6285152501685">Hubungi Admin Sekarang</a></p>
-<p style="margin-top:18px; font-size:13px; opacity:.6">© 2026 LIX STORE</p>
-</footer>
-
-<script>
-const WA = "6285152501685";
-
-const produkBaru = [
-{ nama:"Apk Jester | Premium Permanen", harga:"Rp 5.000", badge:"MURAH", img:"https://drive.google.com/thumbnail?id=1OESDvxeDTgNxoJOe3r4AXXzgD0HD7vT3&sz=w500", stok:"● Ready"},
-{ nama:"Apk Jester | Reseller Permanen", harga:"Rp 8.000", badge:"BEST SELLER", img:"https://drive.google.com/thumbnail?id=1OESDvxeDTgNxoJOe3r4AXXzgD0HD7vT3&sz=w500", stok:"● Ready"},
-{ nama:"Apk Jester | Co Admin Permanen", harga:"Rp 15.000", badge:"HEMAT", img:"https://drive.google.com/thumbnail?id=1OESDvxeDTgNxoJOe3r4AXXzgD0HD7vT3&sz=w500", stok:"● Ready"},
-{ nama:"Apk Jester | Admin Permanen", harga:"Rp 25.000", badge:"BARU", img:"https://drive.google.com/thumbnail?id=1OESDvxeDTgNxoJOe3r4AXXzgD0HD7vT3&sz=w500", stok:"● Ready"},
-];
-
-function buatCard(p){
-  let pesan = encodeURIComponent(`Halo LIX STORE!\nSaya mau order:\n\n• Produk: ${p.nama}\n• Harga: ${p.harga}\n\nMasih ready kak?`);
-  return `<div class="card"><div class="badge">${p.badge}</div><img src="${p.img}"><div class="card-body"><h3>${p.nama}</h3><div class="harga"><b>${p.harga}</b></div><span class="stok">${p.stok}</span><a class="btn-beli" target="_blank" href="https://wa.me/${WA}?text=${pesan}">BELI SEKARANG 💬</a></div></div>`;
-}
-
-document.getElementById('etalase-baru').innerHTML = produkBaru.map(buatCard).join('');
-</script>
 </body>
 </html>
