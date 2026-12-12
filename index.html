@@ -3,84 +3,396 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Sedang Maintenance</title>
+<title>LIX STORE</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;700;800&display=swap');
 *{margin:0;padding:0;box-sizing:border-box}
 body{
   background: #e0e5ec;
-  min-height:100vh;
   font-family:'Plus Jakarta Sans',sans-serif;
-  color:#444;
+  color:#333;
+  min-height:100vh;
+}
+
+/* ========== HEADER NEUMORPHISM ========== */
+header{
+  padding:40px 18px 25px;
+  position:relative; z-index:1;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:16px;
+  animation: fadeInDown 0.8s ease;
+}
+.header-text h1{
+  font-size:48px; font-weight:900;
+  color:#333;
+  animation: pulseText 2s ease-in-out infinite;
+}
+@media(min-width:700px){ .header-text h1{font-size:64px} }
+.header-text p{
+  margin-top:14px;
+  display:inline-block;
+  background:#e0e5ec;
+  padding:14px 26px; border-radius:40px;
+  font-weight:800;
+  box-shadow: 12px 12px 24px #b8bec7, -12px -12px 24px #ffffff;
+  animation: float 3s ease-in-out infinite;
+}
+.header-circle-img{
+  width:120px;
+  height:120px;
+  border-radius:50%;
+  object-fit:cover;
+  background:#e0e5ec;
+  box-shadow: 12px 12px 24px #b8bec7, -12px -12px 24px #ffffff;
+}
+@media(min-width:700px){
+  .header-circle-img{
+    width:160px;
+    height:160px;
+  }
+}
+
+
+/* BANNER NEUMORPHISM */
+.banner-link{
+  display:block; text-decoration:none; margin:18px;
+  border-radius:32px; overflow:hidden; position:relative; z-index:1;
+  background:#e0e5ec;
+  box-shadow: 12px 12px 24px #b8bec7, -12px -12px 24px #ffffff;
+  animation: fadeInUp 1s ease;
+  transition: all 0.4s ease;
+}
+.banner-link:hover{
+  transform: scale(1.03);
+  box-shadow: 18px 18px 36px #b8bec7, -18px -18px 36px #ffffff;
+}
+.banner-link img{width:100%; height:190px; object-fit:cover; display:block;}
+@media(min-width:700px){ .banner-link img{height:300px} }
+.banner-text{
+  position:absolute; bottom:0; left:0; right:0;
+  background:rgba(255,255,255,.7);
+  color:#222; padding:20px;
+  font-weight:900;
+}
+
+.marquee{
+  background:#e0e5ec;
+  padding:16px;
+  font-weight:900;
+  font-size:16px;
+  box-shadow: inset 8px 8px 16px #b8bec7, inset -8px -8px 16px #ffffff;
+  overflow:hidden; white-space:nowrap;
+  animation: fadeIn 1.2s ease;
+}
+.marquee span{display:inline-block; animation:jalan 18s linear infinite}
+@keyframes jalan{from{transform:translateX(100%)}to{transform:translateX(-100%)}}
+
+/* ========== TOMBOL LIHAT BENEFITS ========== */
+.tombol-benefits{
+  display:block;
+  margin:16px 18px;
+  padding:16px;
+  text-align:center;
+  font-weight:900;
+  font-size:18px;
+  border-radius:24px;
+  background:#e0e5ec;
+  box-shadow: 12px 12px 24px #b8bec7, -12px -12px 24px #ffffff;
+  cursor:pointer;
+  transition: all 0.3s ease;
+}
+.tombol-benefits:hover{
+  transform: scale(0.97);
+  box-shadow: inset 8px 8px 16px #b8bec7, inset -8px -8px 16px #ffffff;
+}
+
+/* ========== POPUP BENEFITS ========== */
+.popup-overlay{
+  position:fixed;
+  top:0; left:0; right:0; bottom:0;
+  background:rgba(0,0,0,0.55);
   display:flex;
   align-items:center;
   justify-content:center;
+  z-index:999;
   padding:20px;
+  display:none;
 }
-.box{
+.popup-box{
   background:#e0e5ec;
-  border-radius:36px;
-  padding:50px 34px;
-  text-align:center;
-  max-width:540px;
-  width:100%;
+  border-radius:28px;
+  padding:20px;
   box-shadow: 16px 16px 32px #b8bec7, -16px -16px 32px #ffffff;
-  animation: muncul 1.2s ease;
 }
-@keyframes muncul{
-  from{opacity:0; transform: translateY(40px) scale(0.94);}
-  to{opacity:1; transform: translateY(0) scale(1);}
+.popup-img{
+  max-width:100%;
+  height:auto;
+  display:block;
+  border-radius:20px;
 }
-.icon{
-  font-size:80px;
-  margin-bottom:24px;
-  animation: putar 4s linear infinite;
-}
-@keyframes putar{
-  0%{transform: rotate(0deg);}
-  100%{transform: rotate(360deg);}
-}
-h1{
-  font-size:36px;
+.tutup-popup{
+  display:block;
+  margin-top:16px;
+  padding:14px;
+  text-align:center;
   font-weight:900;
-  margin-bottom:16px;
-  animation: pulseTeks 2.2s ease-in-out infinite;
+  border-radius:20px;
+  background:#e0e5ec;
+  box-shadow: 8px 8px 16px #b8bec7, -8px -8px 16px #ffffff;
+  cursor:pointer;
 }
-@keyframes pulseTeks{
+
+.kategori{padding:25px 18px; animation: fadeIn 1.4s ease;}
+.kategori h2{
+  font-size:32px; font-weight:900;
+  color:#333;
+  margin-bottom:8px;
+  animation: pulseText 2.5s ease-in-out infinite;
+}
+.kategori .catatan{
+  color:#555;
+  font-weight:700;
+  margin-bottom:20px;
+}
+
+/* GRID : HP = 2, LAYAR LEBIH BESAR = 3 PER BARIS !! */
+.grid{display:grid; grid-template-columns:repeat(2,1fr); gap:20px; padding:0 18px}
+@media(min-width:600px){ .grid{grid-template-columns:repeat(3,1fr)} }
+
+/* CARD NEUMORPHISM */
+.card{
+  background:#e0e5ec;
+  border-radius:28px;
+  overflow:hidden;
+  box-shadow: 12px 12px 24px #b8bec7, -12px -12px 24px #ffffff;
+  position:relative;
+  animation: cardFloat 4s ease-in-out infinite;
+  transition: all 0.4s ease;
+}
+.card:hover{
+  transform: translateY(-12px) scale(1.04);
+  box-shadow: 20px 20px 40px #b8bec7, -20px -20px 40px #ffffff;
+}
+.card .badge{
+  position:absolute; top:10px; left:10px;
+  background:#ff6b6b;
+  color:#fff;
+  padding:6px 12px;
+  font-weight:900;
+  border-radius:999px;
+  animation: pulseBadge 1.8s ease-in-out infinite;
+}
+.card img{width:100%; height:120px; object-fit:cover;}
+.card-body{padding:18px;}
+.card-body h3{font-size:16px; line-height:1.35; font-weight:900; color:#222;}
+.harga{margin:12px 0}
+.harga b{font-size:22px; display:block; color:#ff6b6b; font-weight:900;}
+.stok{
+  font-size:12px; font-weight:900;
+  background:#4ecdc4;
+  color:#000;
+  padding:6px 12px; display:inline-block;
+  border-radius:999px;
+}
+.btn-beli{
+  display:block; text-align:center;
+  background:#e0e5ec;
+  color:#222;
+  padding:14px; margin-top:16px;
+  font-weight:900; text-decoration:none;
+  font-size:16px;
+  border-radius:20px;
+  box-shadow: 12px 12px 24px #b8bec7, -12px -12px 24px #ffffff;
+  transition: all 0.3s ease;
+}
+.btn-beli:hover{
+  transform: scale(0.96);
+  box-shadow: inset 8px 8px 16px #b8bec7, inset -8px -8px 16px #ffffff;
+}
+
+/* CARD LEBAR UNTUK SENDER GLOBAL */
+.card-lebar{
+  background:#e0e5ec;
+  border-radius:28px;
+  box-shadow: 12px 12px 24px #b8bec7, -12px -12px 24px #ffffff;
+  position:relative;
+  animation: cardFloat 4s ease-in-out infinite;
+  transition: all 0.4s ease;
+  margin:0 18px;
+  padding:22px;
+}
+.card-lebar:hover{
+  transform: translateY(-12px);
+  box-shadow: 20px 20px 40px #b8bec7, -20px -20px 40px #ffffff;
+}
+.pilihan-hari{
+  display:flex;
+  gap:10px;
+  flex-wrap:wrap;
+  margin:16px 0;
+}
+.pilihan-hari span{
+  background:#e0e5ec;
+  padding:10px 16px;
+  border-radius:14px;
+  font-weight:800;
+  box-shadow: 6px 6px 12px #b8bec7, -6px -6px 12px #ffffff;
+  cursor:pointer;
+  transition: all 0.25s ease;
+}
+.pilihan-hari span:hover{
+  box-shadow: inset 6px 6px 12px #b8bec7, inset -6px -6px 12px #ffffff;
+}
+.pilihan-hari span.aktif{
+  box-shadow: inset 6px 6px 12px #b8bec7, inset -6px -6px 12px #ffffff;
+}
+
+footer{
+  margin-top:50px;
+  background:#e0e5ec;
+  padding:30px;
+  text-align:center;
+  box-shadow: inset 8px 8px 16px #b8bec7, inset -8px -8px 16px #ffffff;
+  animation: fadeIn 1.6s ease;
+}
+footer a{color:#ff6b6b; font-weight:900; text-decoration:none;}
+
+/* ========== KEYFRAMES ANIMASI ========== */
+@keyframes fadeIn{
+  from{opacity:0;}
+  to{opacity:1;}
+}
+@keyframes fadeInDown{
+  from{opacity:0; transform: translateY(-30px);}
+  to{opacity:1; transform: translateY(0);}
+}
+@keyframes fadeInUp{
+  from{opacity:0; transform: translateY(40px);}
+  to{opacity:1; transform: translateY(0);}
+}
+@keyframes float{
+  0%,100%{transform: translateY(0);}
+  50%{transform: translateY(-7px);}
+}
+@keyframes pulseText{
   0%,100%{opacity:1;}
-  50%{opacity:0.72;}
+  50%{opacity:0.75;}
 }
-p{
-  font-size:17px;
-  line-height:1.7;
-  margin-bottom:24px;
-  animation: naikTurun 3.5s ease-in-out infinite;
+@keyframes pulseBadge{
+  0%,100%{transform: scale(1);}
+  50%{transform: scale(1.07);}
 }
-@keyframes naikTurun{
+@keyframes cardFloat{
   0%,100%{transform: translateY(0);}
   50%{transform: translateY(-6px);}
-}
-.info{
-  display:inline-block;
-  background:#e0e5ec;
-  padding:14px 28px;
-  border-radius:999px;
-  font-weight:800;
-  box-shadow: 8px 8px 16px #b8bec7, -8px -8px 16px #ffffff;
-  animation: melayang 2.8s ease-in-out infinite;
-}
-@keyframes melayang{
-  0%,100%{transform: translateY(0);}
-  50%{transform: translateY(-8px);}
 }
 </style>
 </head>
 <body>
-<div class="box">
-<div class="icon">⚙️</div>
-<h1>𝗦𝗲𝗱𝗮𝗻𝗴 𝗠𝗮𝗶𝗻𝘁𝗲𝗻𝗮𝗻𝗰𝗲</h1>
-<p>Website ini sedang dalam perbaikan dan pengembangan. Kami akan kembali secepat mungkin dengan tampilan dan fitur yang lebih baik!</p>
-<div class="info">Tunggu sebentar ya 🙏</div>
+
+<header>
+  <div class="header-text">
+    <h1>LIX STORE</h1>
+    <p>✨ APK JESTER PALING MURAH ✨</p>
+  </div>
+  <img class="header-circle-img" src="https://drive.google.com/thumbnail?id=1gF0yzlMfErXHrpT6jv_PBxneAFVNI9So" alt="Logo">
+</header>
+
+<a class="banner-link" href="https://whatsapp.com/channel/0029Vb9JDkFJP2159sTKdo1q" target="_blank">
+<img src="https://drive.google.com/thumbnail?id=1TDIoj_UajuT-D78CgbcjXTxKw1-IuJ1y&sz=w1000" alt="Promo Lix Store">
+<div class="banner-text">
+KLIK BANNER INI UNTUK MASUK SALURAN
 </div>
+</a>
+
+<div class="marquee"><span>✨ APK JESTER MURAH • PROSES CEPAT • RESMI & AMAN • ADMIN FAST RESPON ✨</span></div>
+
+<!-- TOMBOL LIHAT BENEFITS -->
+<div class="tombol-benefits" id="btnBenefits">Lihat Benefits Semua Role</div>
+
+<!-- POPUP BENEFITS -->
+<div class="popup-overlay" id="popupBenefits">
+  <div class="popup-box">
+    <img class="popup-img" src="https://drive.google.com/thumbnail?id=1oow8Tdgv_xGEw7xx4UHrnf_ewiyLHe2r&sz=w1000" alt="Benefits Role">
+    <div class="tutup-popup" id="tutupPopup">Tutup</div>
+  </div>
+</div>
+
+<div class="kategori">
+<h2>🔥 Apk Jester Project</h2>
+<p class="catatan">Semua Role, Masa Aktifnya Permanen</p>
+<div class="grid" id="etalase-jester"></div>
+</div>
+
+<div class="kategori">
+<h2>🔥 Sender Global</h2>
+<p class="catatan">Wajib Memiliki Apk dan Akun Jester</p>
+<div class="card-lebar">
+<h3>Pilih Akses Sender Global</h3>
+<div class="pilihan-hari" id="pilihHari">
+<span data-hari="1 Hari">1 Hari</span>
+<span data-hari="3 Hari">3 Hari</span>
+<span data-hari="5 Hari">5 Hari</span>
+<span data-hari="7 Hari">7 Hari</span>
+<span data-hari="10 Hari">10 Hari</span>
+<span data-hari="14 Hari">14 Hari</span>
+</div>
+<span class="stok">● Ready</span>
+<a class="btn-beli" id="tombolBeli" target="_blank" href="https://wa.me/6285152501685">BELI SEKARANG 💬</a>
+</div>
+</div>
+
+<footer>
+<h2 style="font-size:26px; font-weight:900;">Butuh yang lain? Chat aja!</h2>
+<p style="margin-top:12px; font-size:17px;">Admin Fast Respon 24 Jam • <a href="https://wa.me/6285152501685">Hubungi Admin Sekarang</a></p>
+<p style="margin-top:18px; font-size:14px;">© 2026 LIX STORE</p>
+</footer>
+
+<script>
+const WA = "6285181669909";
+
+const produkJester = [
+{ nama:"Role Premium", harga:"Rp 3.000", badge:"MURAH", img:"https://drive.google.com/thumbnail?id=1OESDvxeDTgNxoJOe3r4AXXzgD0HD7vT3&sz=w500", stok:"● Ready"},
+{ nama:"Role Reseller", harga:"Rp 5.000", badge:"BEST SELLER", img:"https://drive.google.com/thumbnail?id=1OESDvxeDTgNxoJOe3r4AXXzgD0HD7vT3&sz=w500", stok:"● Ready"},
+{ nama:"Role Co Admin", harga:"Rp 10.000", badge:"HEMAT", img:"https://drive.google.com/thumbnail?id=1OESDvxeDTgNxoJOe3r4AXXzgD0HD7vT3&sz=w500", stok:"● Ready"},
+{ nama:"Role Admin Permanen", harga:"Rp 20.000", badge:"BARU", img:"https://drive.google.com/thumbnail?id=1OESDvxeDTgNxoJOe3r4AXXzgD0HD7vT3&sz=w500", stok:"● Ready"},
+];
+
+function buatCard(p){
+  let pesan = encodeURIComponent(`Halo LIX STORE!\nSaya mau order:\n\n• Produk: ${p.nama}\n• Harga: ${p.harga}\n\nMasih ready kak?`);
+  return `<div class="card"><div class="badge">${p.badge}</div><img src="${p.img}"><div class="card-body"><h3>${p.nama}</h3><div class="harga"><b>${p.harga}</b></div><span class="stok">${p.stok}</span><a class="btn-beli" target="_blank" href="https://wa.me/${WA}?text=${pesan}">BELI SEKARANG 💬</a></div></div>`;
+}
+
+document.getElementById('etalase-jester').innerHTML = produkJester.map(buatCard).join('');
+
+// FUNGSI PILIH HARI
+const pilihan = document.querySelectorAll('.pilihan-hari span');
+const tombolBeli = document.getElementById('tombolBeli');
+let hariDipilih = "";
+
+pilihan.forEach(p => {
+  p.addEventListener('click', function(){
+    pilihan.forEach(x => x.classList.remove('aktif'));
+    this.classList.add('aktif');
+    hariDipilih = this.getAttribute('data-hari');
+    let pesan = encodeURIComponent(`Halo LIX STORE!\nSaya mau order:\n\n• Produk: Sender Global\n• Sewa: ${hariDipilih}\n\nMasih ready kak?`);
+    tombolBeli.href = `https://wa.me/${WA}?text=${pesan}`;
+  })
+})
+
+// FUNGSI BENEFITS
+const btnBenefits = document.getElementById('btnBenefits');
+const popupBenefits = document.getElementById('popupBenefits');
+const tutupPopup = document.getElementById('tutupPopup');
+
+btnBenefits.addEventListener('click', function(){
+  popupBenefits.style.display = 'flex';
+})
+tutupPopup.addEventListener('click', function(){
+  popupBenefits.style.display = 'none';
+})
+</script>
 </body>
 </html>
