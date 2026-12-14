@@ -3,84 +3,528 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Sedang Maintenance</title>
+<title>LIX STORE</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;700;800&display=swap');
 *{margin:0;padding:0;box-sizing:border-box}
 body{
   background: #e0e5ec;
-  min-height:100vh;
   font-family:'Plus Jakarta Sans',sans-serif;
-  color:#444;
+  color:#333;
+  min-height:100vh;
+  transition: all 0.5s ease;
+}
+body.tema-hitam{
+  background: #0b0b16;
+  color:#fff;
+}
+body.tema-hitam .glass{
+  background: rgba(25, 25, 45, 0.65);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255,255,255,0.12);
+  box-shadow: 0 8px 32px rgba(0,0,0,0.45);
+}
+
+/* ========== TOMBOL TEMA MELAYANG BULAT ========== */
+.tombol-tema{
+  position:fixed;
+  top:14px;
+  right:14px;
+  width:52px;
+  height:52px;
+  border-radius:50%;
+  z-index:9999;
   display:flex;
   align-items:center;
   justify-content:center;
-  padding:20px;
-}
-.box{
+  font-size:26px;
   background:#e0e5ec;
-  border-radius:36px;
-  padding:50px 34px;
-  text-align:center;
-  max-width:540px;
-  width:100%;
-  box-shadow: 16px 16px 32px #b8bec7, -16px -16px 32px #ffffff;
-  animation: muncul 1.2s ease;
+  box-shadow: 8px 8px 16px #b8bec7, -8px -8px 16px #ffffff;
+  cursor:pointer;
+  transition: all 0.3s ease;
 }
-@keyframes muncul{
-  from{opacity:0; transform: translateY(40px) scale(0.94);}
-  to{opacity:1; transform: translateY(0) scale(1);}
+body.tema-hitam .tombol-tema{
+  background: rgba(25, 25, 45, 0.65);
+  box-shadow: none;
+  border: 1px solid rgba(255,255,255,0.12);
 }
-.icon{
-  font-size:80px;
-  margin-bottom:24px;
-  animation: putar 4s linear infinite;
+.tombol-tema:hover{
+  transform: scale(0.94);
+  box-shadow: inset 6px 6px 12px #b8bec7, inset -6px -6px 12px #ffffff;
 }
-@keyframes putar{
-  0%{transform: rotate(0deg);}
-  100%{transform: rotate(360deg);}
+
+/* ========== HEADER NEUMORPHISM ========== */
+header{
+  padding:24px 12px 16px;
+  position:relative; z-index:1;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:10px;
+  animation: fadeInDown 0.8s ease;
 }
-h1{
-  font-size:36px;
-  font-weight:900;
-  margin-bottom:16px;
-  animation: pulseTeks 2.2s ease-in-out infinite;
+.header-text h1{
+  font-size:28px; font-weight:900;
+  color:#333;
+  animation: pulseText 2s ease-in-out infinite;
 }
-@keyframes pulseTeks{
-  0%,100%{opacity:1;}
-  50%{opacity:0.72;}
-}
-p{
-  font-size:17px;
-  line-height:1.7;
-  margin-bottom:24px;
-  animation: naikTurun 3.5s ease-in-out infinite;
-}
-@keyframes naikTurun{
-  0%,100%{transform: translateY(0);}
-  50%{transform: translateY(-6px);}
-}
-.info{
+body.tema-hitam .header-text h1{color:#fff;}
+@media(min-width:700px){ .header-text h1{font-size:48px} }
+.header-text p{
+  margin-top:8px;
   display:inline-block;
   background:#e0e5ec;
-  padding:14px 28px;
-  border-radius:999px;
+  padding:8px 14px; border-radius:30px;
   font-weight:800;
+  font-size:11px;
   box-shadow: 8px 8px 16px #b8bec7, -8px -8px 16px #ffffff;
-  animation: melayang 2.8s ease-in-out infinite;
+  animation: float 3s ease-in-out infinite;
 }
-@keyframes melayang{
+body.tema-hitam .header-text p{
+  background: rgba(25, 25, 45, 0.65);
+  box-shadow: none;
+  border: 1px solid rgba(255,255,255,0.12);
+}
+.header-circle-img{
+  width:70px;
+  height:70px;
+  border-radius:50%;
+  object-fit:cover;
+  background:#e0e5ec;
+  box-shadow: 8px 8px 16px #b8bec7, -8px -8px 16px #ffffff;
+}
+body.tema-hitam .header-circle-img{
+  background: rgba(25, 25, 45, 0.65);
+  box-shadow: none;
+  border: 1px solid rgba(255,255,255,0.12);
+}
+@media(min-width:700px){
+  .header-circle-img{
+    width:130px;
+    height:130px;
+  }
+}
+
+
+/* TOMBOL SALURAN */
+.tombol-saluran{
+  display:block;
+  text-align:center;
+  margin:12px;
+  padding:14px;
+  border-radius:22px;
+  text-decoration:none;
+  font-weight:900;
+  font-size:13px;
+  color:#222;
+  background:#e0e5ec;
+  box-shadow: 8px 8px 16px #b8bec7, -8px -8px 16px #ffffff;
+  animation: fadeInUp 1s ease;
+  transition: all 0.4s ease;
+}
+body.tema-hitam .tombol-saluran{
+  color:#fff;
+  background: rgba(25, 25, 45, 0.65);
+  box-shadow: none;
+  border: 1px solid rgba(255,255,255,0.12);
+}
+.tombol-saluran:hover{
+  transform: scale(0.97);
+  box-shadow: inset 6px 6px 12px #b8bec7, inset -6px -6px 12px #ffffff;
+}
+body.tema-hitam .tombol-saluran:hover{
+  box-shadow: inset 0 0 20px rgba(255,255,255,0.15);
+}
+
+.marquee{
+  background:#e0e5ec;
+  padding:10px;
+  font-weight:900;
+  font-size:12px;
+  box-shadow: inset 6px 6px 12px #b8bec7, inset -6px -6px 12px #ffffff;
+  overflow:hidden; white-space:nowrap;
+  animation: fadeIn 1.2s ease;
+}
+body.tema-hitam .marquee{
+  background: rgba(25, 25, 45, 0.65);
+  box-shadow: none;
+  border: 1px solid rgba(255,255,255,0.12);
+}
+.marquee span{display:inline-block; animation:jalan 18s linear infinite}
+@keyframes jalan{from{transform:translateX(100%)}to{transform:translateX(-100%)}}
+
+/* ========== TOMBOL LIHAT BENEFITS ========== */
+.tombol-benefits{
+  display:block;
+  margin:12px 10px;
+  padding:12px;
+  text-align:center;
+  font-weight:900;
+  font-size:14px;
+  border-radius:20px;
+  background:#e0e5ec;
+  box-shadow: 8px 8px 16px #b8bec7, -8px -8px 16px #ffffff;
+  cursor:pointer;
+  transition: all 0.3s ease;
+}
+body.tema-hitam .tombol-benefits{
+  background: rgba(25, 25, 45, 0.65);
+  box-shadow: none;
+  border: 1px solid rgba(255,255,255,0.12);
+  color:#fff;
+}
+.tombol-benefits:hover{
+  transform: scale(0.97);
+  box-shadow: inset 6px 6px 12px #b8bec7, inset -6px -6px 12px #ffffff;
+}
+
+/* ========== POPUP BENEFITS ========== */
+.popup-overlay{
+  position:fixed;
+  top:0; left:0; right:0; bottom:0;
+  background:rgba(0,0,0,0.55);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  z-index:999;
+  padding:12px;
+  display:none;
+}
+.popup-box{
+  background:#e0e5ec;
+  border-radius:22px;
+  padding:14px;
+  box-shadow: 12px 12px 24px #b8bec7, -12px -12px 24px #ffffff;
+}
+body.tema-hitam .popup-box{
+  background: rgba(25, 25, 45, 0.85);
+  box-shadow: none;
+  border: 1px solid rgba(255,255,255,0.12);
+}
+.popup-img{
+  max-width:100%;
+  height:auto;
+  display:block;
+  border-radius:16px;
+}
+.tutup-popup{
+  display:block;
+  margin-top:12px;
+  padding:12px;
+  text-align:center;
+  font-weight:900;
+  border-radius:16px;
+  background:#e0e5ec;
+  box-shadow: 6px 6px 12px #b8bec7, -6px -6px 12px #ffffff;
+  cursor:pointer;
+}
+body.tema-hitam .tutup-popup{
+  background: rgba(25, 25, 45, 0.65);
+  box-shadow: none;
+  border: 1px solid rgba(255,255,255,0.12);
+  color:#fff;
+}
+
+.kategori{padding:16px 10px; animation: fadeIn 1.4s ease;}
+.kategori h2{
+  font-size:24px; font-weight:900;
+  color:#333;
+  margin-bottom:6px;
+  animation: pulseText 2.5s ease-in-out infinite;
+}
+body.tema-hitam .kategori h2{color:#fff;}
+.kategori .catatan{
+  color:#555;
+  font-weight:700;
+  font-size:12px;
+  margin-bottom:14px;
+}
+body.tema-hitam .kategori .catatan{color:#bbb;}
+
+/* GRID : HP = 2, LAYAR LEBIH BESAR = 3 PER BARIS !! */
+.grid{display:grid; grid-template-columns:repeat(2,1fr); gap:12px; padding:0 10px}
+@media(min-width:600px){ .grid{grid-template-columns:repeat(3,1fr)} }
+
+/* CARD NEUMORPHISM */
+.card{
+  background:#e0e5ec;
+  border-radius:22px;
+  overflow:hidden;
+  box-shadow: 8px 8px 16px #b8bec7, -8px -8px 16px #ffffff;
+  position:relative;
+  animation: cardFloat 4s ease-in-out infinite;
+  transition: all 0.4s ease;
+}
+body.tema-hitam .card{
+  background: rgba(25, 25, 45, 0.65);
+  box-shadow: none;
+  border: 1px solid rgba(255,255,255,0.12);
+}
+.card:hover{
+  transform: translateY(-8px) scale(1.03);
+  box-shadow: 14px 14px 28px #b8bec7, -14px -14px 28px #ffffff;
+}
+body.tema-hitam .card:hover{
+  box-shadow: 0 12px 30px rgba(0,0,0,0.45);
+}
+.card .badge{
+  position:absolute; top:6px; left:6px;
+  background:#ff6b6b;
+  color:#fff;
+  padding:4px 8px;
+  font-weight:900;
+  font-size:10px;
+  border-radius:999px;
+  animation: pulseBadge 1.8s ease-in-out infinite;
+}
+.card img{width:100%; height:90px; object-fit:cover;}
+.card-body{padding:12px;}
+.card-body h3{font-size:13px; line-height:1.35; font-weight:900; color:#222;}
+body.tema-hitam .card-body h3{color:#fff;}
+.harga{margin:8px 0}
+.harga b{font-size:16px; display:block; color:#ff6b6b; font-weight:900;}
+.stok{
+  font-size:10px; font-weight:900;
+  background:#4ecdc4;
+  color:#000;
+  padding:4px 8px; display:inline-block;
+  border-radius:999px;
+}
+.btn-beli{
+  display:block; text-align:center;
+  background:#e0e5ec;
+  color:#222;
+  padding:10px; margin-top:12px;
+  font-weight:900; text-decoration:none;
+  font-size:13px;
+  border-radius:16px;
+  box-shadow: 8px 8px 16px #b8bec7, -8px -8px 16px #ffffff;
+  transition: all 0.3s ease;
+}
+body.tema-hitam .btn-beli{
+  background: rgba(25, 25, 45, 0.65);
+  box-shadow: none;
+  border: 1px solid rgba(255,255,255,0.12);
+  color:#fff;
+}
+.btn-beli:hover{
+  transform: scale(0.96);
+  box-shadow: inset 6px 6px 12px #b8bec7, inset -6px -6px 12px #ffffff;
+}
+
+/* CARD LEBAR UNTUK SENDER GLOBAL */
+.card-lebar{
+  background:#e0e5ec;
+  border-radius:22px;
+  box-shadow: 8px 8px 16px #b8bec7, -8px -8px 16px #ffffff;
+  position:relative;
+  animation: cardFloat 4s ease-in-out infinite;
+  transition: all 0.4s ease;
+  margin:0 10px;
+  padding:16px;
+}
+body.tema-hitam .card-lebar{
+  background: rgba(25, 25, 45, 0.65);
+  box-shadow: none;
+  border: 1px solid rgba(255,255,255,0.12);
+}
+.card-lebar:hover{
+  transform: translateY(-8px);
+  box-shadow: 14px 14px 28px #b8bec7, -14px -14px 28px #ffffff;
+}
+body.tema-hitam .card-lebar:hover{
+  box-shadow: 0 12px 30px rgba(0,0,0,0.45);
+}
+.pilihan-hari{
+  display:flex;
+  gap:6px;
+  flex-wrap:wrap;
+  margin:12px 0;
+}
+.pilihan-hari span{
+  background:#e0e5ec;
+  padding:7px 11px;
+  border-radius:12px;
+  font-weight:800;
+  font-size:12px;
+  box-shadow: 5px 5px 10px #b8bec7, -5px -5px 10px #ffffff;
+  cursor:pointer;
+  transition: all 0.25s ease;
+}
+body.tema-hitam .pilihan-hari span{
+  background: rgba(25, 25, 45, 0.65);
+  box-shadow: none;
+  border: 1px solid rgba(255,255,255,0.12);
+  color:#fff;
+}
+.pilihan-hari span:hover{
+  box-shadow: inset 5px 5px 10px #b8bec7, inset -5px -5px 10px #ffffff;
+}
+.pilihan-hari span.aktif{
+  box-shadow: inset 5px 5px 10px #b8bec7, inset -5px -5px 10px #ffffff;
+}
+
+footer{
+  margin-top:35px;
+  background:#e0e5ec;
+  padding:20px;
+  text-align:center;
+  box-shadow: inset 6px 6px 12px #b8bec7, inset -6px -6px 12px #ffffff;
+  animation: fadeIn 1.6s ease;
+}
+body.tema-hitam footer{
+  background: rgba(25, 25, 45, 0.65);
+  box-shadow: none;
+  border: 1px solid rgba(255,255,255,0.12);
+}
+footer h2{font-size:20px; font-weight:900;}
+body.tema-hitam footer h2{color:#fff;}
+footer p{font-size:14px; margin-top:8px;}
+body.tema-hitam footer p{color:#ddd;}
+footer a{color:#ff6b6b; font-weight:900; text-decoration:none;}
+
+/* ========== KEYFRAMES ANIMASI ========== */
+@keyframes fadeIn{
+  from{opacity:0;}
+  to{opacity:1;}
+}
+@keyframes fadeInDown{
+  from{opacity:0; transform: translateY(-22px);}
+  to{opacity:1; transform: translateY(0);}
+}
+@keyframes fadeInUp{
+  from{opacity:0; transform: translateY(28px);}
+  to{opacity:1; transform: translateY(0);}
+}
+@keyframes float{
   0%,100%{transform: translateY(0);}
-  50%{transform: translateY(-8px);}
+  50%{transform: translateY(-5px);}
+}
+@keyframes pulseText{
+  0%,100%{opacity:1;}
+  50%{opacity:0.75;}
+}
+@keyframes pulseBadge{
+  0%,100%{transform: scale(1);}
+  50%{transform: scale(1.05);}
+}
+@keyframes cardFloat{
+  0%,100%{transform: translateY(0);}
+  50%{transform: translateY(-4px);}
 }
 </style>
 </head>
 <body>
-<div class="box">
-<div class="icon">⚙️</div>
-<h1>𝗦𝗲𝗱𝗮𝗻𝗴 𝗠𝗮𝗶𝗻𝘁𝗲𝗻𝗮𝗻𝗰𝗲</h1>
-<p>Website ini sedang dalam perbaikan dan pengembangan. Kami akan kembali secepat mungkin dengan tampilan dan fitur yang lebih baik!</p>
-<div class="info">Tunggu sebentar ya 🙏</div>
+
+<div class="tombol-tema" id="btnTema">☀️</div>
+
+<header>
+  <div class="header-text">
+    <h1>LIX STORE</h1>
+    <p>✨ APK JESTER PALING MURAH ✨</p>
+  </div>
+  <img class="header-circle-img" src="https://drive.google.com/thumbnail?id=1gF0yzlMfErXHrpT6jv_PBxneAFVNI9So" alt="Logo">
+</header>
+
+<a class="tombol-saluran" href="https://whatsapp.com/channel/0029Vb9JDkFJP2159sTKdo1q" target="_blank">Klik disini untuk masuk Saluran Testimoni dan Bagi-Bagi by Lix Store</a>
+
+<div class="marquee"><span>✨ APK JESTER MURAH • PROSES CEPAT • RESMI & AMAN • ADMIN FAST RESPON ✨</span></div>
+
+<!-- TOMBOL LIHAT BENEFITS -->
+<div class="tombol-benefits" id="btnBenefits">Klik disini untuk melihat benefits semua role</div>
+<!-- POPUP BENEFITS -->
+<div class="popup-overlay" id="popupBenefits">
+  <div class="popup-box">
+    <img class="popup-img" src="https://drive.google.com/thumbnail?id=1oow8Tdgv_xGEw7xx4UHrnf_ewiyLHe2r&sz=w1000" alt="Benefits Role">
+    <div class="tutup-popup" id="tutupPopup">Tutup</div>
+  </div>
 </div>
+
+<div class="kategori">
+<h2>🔥 Apk Jester Project</h2>
+<p class="catatan">Semua Role, Masa Aktifnya Permanen</p>
+<div class="grid" id="etalase-jester"></div>
+</div>
+
+<div class="kategori">
+<h2>🔥 Sender Global</h2>
+<p class="catatan">Wajib Memiliki Apk dan Akun Jester</p>
+<div class="card-lebar">
+<h3>Pilih Akses Sender Global</h3>
+<div class="pilihan-hari" id="pilihHari">
+<span data-hari="1 Hari">1 Hari</span>
+<span data-hari="3 Hari">3 Hari</span>
+<span data-hari="5 Hari">5 Hari</span>
+<span data-hari="7 Hari">7 Hari</span>
+<span data-hari="10 Hari">10 Hari</span>
+<span data-hari="14 Hari">14 Hari</span>
+</div>
+<span class="stok">● Ready</span>
+<a class="btn-beli" id="tombolBeli" target="_blank" href="https://wa.me/6285152501685">BELI SEKARANG 💬</a>
+</div>
+</div>
+
+<footer>
+<h2>Butuh yang lain? Chat aja!</h2>
+<p>Admin Fast Respon 24 Jam • <a href="https://wa.me/6285152501685">Hubungi Admin Sekarang</a></p>
+<p style="margin-top:12px; font-size:11px;">© 2026 LIX STORE</p>
+</footer>
+
+<script>
+const WA = "6285181669909";
+const btnTema = document.getElementById('btnTema');
+
+const produkJester = [
+{ nama:"Role Premium", harga:"Rp 2.000", badge:"MURAH", img:"https://drive.google.com/thumbnail?id=1OESDvxeDTgNxoJOe3r4AXXzgD0HD7vT3&sz=w500", stok:"● Ready"},
+{ nama:"Role Reseller", harga:"Rp 5.000", badge:"BEST SELLER", img:"https://drive.google.com/thumbnail?id=1OESDvxeDTgNxoJOe3r4AXXzgD0HD7vT3&sz=w500", stok:"● Ready"},
+{ nama:"Role Co Admin", harga:"Rp 8.000", badge:"HEMAT", img:"https://drive.google.com/thumbnail?id=1OESDvxeDTgNxoJOe3r4AXXzgD0HD7vT3&sz=w500", stok:"● Ready"},
+{ nama:"Role Admin", harga:"Rp 10.000", badge:"HEMAT", img:"https://drive.google.com/thumbnail?id=1OESDvxeDTgNxoJOe3r4AXXzgD0HD7vT3&sz=w500", stok:"● Ready"},
+];
+
+function buatCard(p){
+  let pesan = encodeURIComponent(`Halo LIX STORE!\nSaya mau order:\n\n• Produk: ${p.nama}\n• Harga: ${p.harga}\n\nMasih ready kak?`);
+  return `<div class="card"><div class="badge">${p.badge}</div><img src="${p.img}"><div class="card-body"><h3>${p.nama}</h3><div class="harga"><b>${p.harga}</b></div><span class="stok">${p.stok}</span><a class="btn-beli" target="_blank" href="https://wa.me/${WA}?text=${pesan}">BELI SEKARANG 💬</a></div></div>`;
+}
+
+document.getElementById('etalase-jester').innerHTML = produkJester.map(buatCard).join('');
+
+// FUNGSI PILIH HARI
+const pilihan = document.querySelectorAll('.pilihan-hari span');
+const tombolBeli = document.getElementById('tombolBeli');
+let hariDipilih = "";
+
+pilihan.forEach(p => {
+  p.addEventListener('click', function(){
+    pilihan.forEach(x => x.classList.remove('aktif'));
+    this.classList.add('aktif');
+    hariDipilih = this.getAttribute('data-hari');
+    let pesan = encodeURIComponent(`Halo LIX STORE!\nSaya mau order:\n\n• Produk: Sender Global\n• Sewa: ${hariDipilih}\n\nMasih ready kak?`);
+    tombolBeli.href = `https://wa.me/${WA}?text=${pesan}`;
+  })
+})
+
+// FUNGSI BENEFITS
+const btnBenefits = document.getElementById('btnBenefits');
+const popupBenefits = document.getElementById('popupBenefits');
+const tutupPopup = document.getElementById('tutupPopup');
+
+btnBenefits.addEventListener('click', function(){
+  popupBenefits.style.display = 'flex';
+})
+tutupPopup.addEventListener('click', function(){
+  popupBenefits.style.display = 'none';
+})
+
+// FUNGSI UBAH TEMA + GANTI ICON MATAHARI/BULAN
+btnTema.addEventListener('click', function(){
+  document.body.classList.toggle('tema-hitam');
+  if(document.body.classList.contains('tema-hitam')){
+    btnTema.innerHTML = '🌙';
+  }else{
+    btnTema.innerHTML = '☀️';
+  }
+})
+</script>
 </body>
 </html>
