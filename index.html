@@ -7,7 +7,7 @@
 <style>
 *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html{scroll-behavior:smooth}
-body{min-height:100vh;padding:0 12px 118px;font-family:"Comic Sans MS","Segoe Print",Arial,sans-serif;color:#000;background:#fff;background-image:radial-gradient(#000 1.1px,transparent 1.2px),radial-gradient(rgba(0,102,255,.35) 1px,transparent 1.1px);background-size:18px 18px,27px 27px;background-position:0 0,9px 13px;overflow-x:hidden}
+body{min-height:100vh;padding:0 12px 130px;font-family:"Comic Sans MS","Segoe Print",Arial,sans-serif;color:#000;background:#fff;background-image:radial-gradient(#000 1.1px,transparent 1.2px),radial-gradient(rgba(0,102,255,.35) 1px,transparent 1.1px);background-size:18px 18px,27px 27px;background-position:0 0,9px 13px;overflow-x:hidden}
 a{color:inherit;text-decoration:none}
 button{font-family:inherit}
 .topbar{position:sticky;top:0;z-index:100;margin:0 -12px;padding:10px 14px;display:flex;align-items:center;background:#000;color:#fff;border-bottom:4px solid #0066ff;box-shadow:0 5px 0 rgba(0,0,0,.18)}
@@ -15,6 +15,12 @@ button{font-family:inherit}
 .topbar-logo img{width:34px;height:34px;border-radius:50%;object-fit:cover;border:3px solid #fff;outline:2px solid #0066ff}
 .verified-badge{display:inline-flex;align-items:center;justify-content:center;width:17px;height:17px;flex-shrink:0;border-radius:50%;background:#0066ff;color:#fff;border:2px solid #000;font-size:10px;font-weight:900}
 .topbar .verified-badge{border-color:#fff}
+.toolbar{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:200;width:500px;padding:8px;display:grid;grid-template-columns:1fr 1fr 1fr;background:rgba(255,255,255,.92);border:4px solid #000;border-radius:50px;box-shadow:7px 7px 0 #000;backdrop-filter:blur(8px)}
+.toolbar-indicator{position:absolute;top:8px;left:8px;width:calc((100% - 16px) / 3);height:calc(100% - 16px);background:#0066ff;border:3px solid #000;border-radius:40px;transition:transform .45s cubic-bezier(.22,1.4,.36,1)}
+.toolbar button{position:relative;z-index:1;padding:8px 4px;background:transparent;color:#000;border:0;font-size:12px;font-weight:900;text-transform:uppercase;cursor:pointer;transition:color .3s ease,transform .2s ease}
+.toolbar button span{display:block;font-size:21px;line-height:1.15}
+.toolbar button.aktif{color:#fff;transform:translateY(-2px)}
+.toolbar button:active{transform:scale(.92)}
 .panel{position:relative;margin-top:22px;padding:22px 18px;background:#fff;border:4px solid #000;border-radius:7px;box-shadow:8px 8px 0 #000;transform:rotate(-.35deg)}
 .panel.biru{box-shadow:8px 8px 0 #0066ff;transform:rotate(.35deg)}
 .panel::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.12;background-image:radial-gradient(#0066ff 1.4px,transparent 1.5px);background-size:12px 12px}
@@ -50,6 +56,7 @@ button{font-family:inherit}
 .promo p{margin-top:6px;font-weight:bold;color:#cfe5ff}
 .menu-informasi,.menu-etalase,.grid,.grid-testi-foto{display:grid;grid-template-columns:1fr 1fr;gap:15px}
 .menu-informasi{gap:13px}
+.daftar-info{display:grid;gap:14px}
 .kartu-info{display:flex;align-items:center;gap:11px;padding:15px 12px;background:#fff;border:3px solid #000;box-shadow:5px 5px 0 #000;cursor:pointer}
 .kartu-info:active{transform:translate(3px,3px);box-shadow:2px 2px 0 #000}
 .kartu-info-logo{width:43px;height:43px;flex-shrink:0;display:flex;align-items:center;justify-content:center;border:3px solid #000;border-radius:50%;background:#0066ff;color:#fff;font-size:20px;font-weight:900}
@@ -127,16 +134,12 @@ button{font-family:inherit}
 .zoom-btn{flex:1;padding:12px 4px;text-align:center;background:#fff;border:3px solid #000;box-shadow:3px 3px 0 #000;font-size:12px;font-weight:900;cursor:pointer}
 .zoom-btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 #000;background:#0066ff;color:#fff}
 .zoom-info{margin-top:10px;text-align:center;font-size:11px;font-weight:bold;color:rgba(0,0,0,.62)}
-footer{position:fixed;bottom:0;z-index:100;padding:13px 14px calc(13px + env(safe-area-inset-bottom));text-align:center;background:#000;color:#fff;border-top:4px solid #0066ff}
-footer h2{font-size:15px;font-weight:900;text-transform:uppercase}
-footer p{margin-top:3px;font-size:12px;font-weight:bold;color:#cfe5ff}
-footer a{color:#fff;font-weight:900;text-decoration:underline;text-decoration-color:#0066ff;text-decoration-thickness:3px}
-footer .copyright{margin-top:5px;font-size:10px;color:rgba(255,255,255,.65)}
+.banner-utama{width:100%;display:block;aspect-ratio:2048/864;object-fit:cover;background:#eaf3ff;border:4px solid #000;box-shadow:6px 6px 0 #0066ff}
 /* ===== KUNCI UKURAN 548 ===== */
 html,body{width:548px;min-width:548px;max-width:548px;margin-left:auto;margin-right:auto;overflow-x:hidden}
 .wrap{width:524px;max-width:524px;margin:auto}
 .topbar{width:548px}
-footer,.popup-overlay{left:50%;right:auto;width:548px;transform:translateX(-50%)}
+.popup-overlay{left:50%;right:auto;width:548px;transform:translateX(-50%)}
 </style>
 </head>
 <body>
@@ -147,12 +150,23 @@ footer,.popup-overlay{left:50%;right:auto;width:548px;transform:translateX(-50%)
   </div>
 </div>
 
+<nav class="toolbar">
+  <div class="toolbar-indicator" id="toolbarIndicator"></div>
+  <button class="aktif" data-halaman="halaman-menu" onclick="bukaHalaman('halaman-menu')">
+    <span>⌂</span>Utama
+  </button>
+  <button data-halaman="halaman-informasi" onclick="bukaHalaman('halaman-informasi')">
+    <span>!</span>Informasi
+  </button>
+  <button data-halaman="halaman-bantuan" onclick="bukaHalaman('halaman-bantuan')">
+    <span>?</span>Bantuan
+  </button>
+</nav>
+
 <div class="wrap">
   <div id="bagian-atas">
     <section class="panel profil">
-      <img class="header-circle-img" src="https://drive.google.com/thumbnail?id=1-TwCjt-73wriIjgwxHOkWWKoxqc1i8Xq" alt="Logo LIX STORE">
-      <h1>LIX STORE <span class="verified-badge">✓</span></h1>
-      <div class="username">TikTok • @bg.fal01</div>
+      <img class="banner-utama" src="https://drive.google.com/thumbnail?id=1DjRzsuijymBpLF2FIvobfQGPdw8xmChS&sz=w1000" alt="Selamat Datang di Website LIX STORE">
       <p class="desc">★ APK JESTER PALING MURAH ★</p>
       <div class="profil-stats">
         <div><b>2</b><span>Produk</span></div>
@@ -230,6 +244,42 @@ footer,.popup-overlay{left:50%;right:auto;width:548px;transform:translateX(-50%)
       <div class="jual-item"><div class="jual-icon">▣</div><div><b>Apk Jester Project</b><span>Role Premium, Reseller, Co Admin, Admin</span></div></div>
       <div class="jual-item"><div class="jual-icon">↯</div><div><b>Sender Global</b><span>Sewa 1 sampai 14 hari, harga mulai Rp 1.000</span></div></div>
       <div class="jual-item"><div class="jual-icon">?</div><div><b>Hubungi Admin</b><span>Tanya dulu sebelum membeli, dibalas orang</span></div></div>
+    </section>
+  </main>
+
+  <main id="halaman-informasi" class="halaman">
+    <section class="panel">
+      <h2 class="judul-panel">Halaman <span>Informasi</span></h2>
+      <p class="catatan">Saluran, testimoni, dan TikTok resmi LIX STORE</p>
+      <div class="daftar-info">
+        <a class="kartu-info" href="https://whatsapp.com/channel/0029Vb9JDkFJP2159sTKdo1q" target="_blank">
+          <div class="kartu-info-logo hitam">!</div>
+          <div class="kartu-info-text">Saluran WhatsApp<small>Info terbaru dan bagi-bagi</small></div>
+          <div class="kartu-info-arrow">›</div>
+        </a>
+        <div class="kartu-info" onclick="bukaHalaman('halaman-testimoni')">
+          <div class="kartu-info-logo">★</div>
+          <div class="kartu-info-text">Testimoni<small>10 bukti real buyer</small></div>
+          <div class="kartu-info-arrow">›</div>
+        </div>
+        <a class="kartu-info" href="https://www.tiktok.com/@bg.fal01" target="_blank">
+          <div class="kartu-info-logo hitam">♪</div>
+          <div class="kartu-info-text">TikTok<small>@bg.fal01</small></div>
+          <div class="kartu-info-arrow">›</div>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <main id="halaman-bantuan" class="halaman">
+    <section class="panel biru">
+      <h2 class="judul-panel">Halaman <span>Bantuan</span></h2>
+      <p class="catatan">Cara order dan tanya-tanya</p>
+      <div class="jual-item"><div class="jual-icon">1</div><div><b>Pilih produk</b><span>Buka halaman Utama, pilih Apk Jester atau Sender Global</span></div></div>
+      <div class="jual-item"><div class="jual-icon">2</div><div><b>Klik Beli Sekarang</b><span>Otomatis diarahkan ke WhatsApp admin</span></div></div>
+      <div class="jual-item"><div class="jual-icon">3</div><div><b>Kirim pesan</b><span>Pesan order sudah terisi, tinggal kirim aja</span></div></div>
+      <div class="jual-item"><div class="jual-icon">?</div><div><b>Masih bingung?</b><span>Tanya dulu sebelum membeli, dibalas orang</span></div></div>
+      <a class="btn-chat" href="https://wa.me/6285181669909" target="_blank">Hubungi Admin ›</a>
     </section>
   </main>
 
@@ -312,12 +362,6 @@ footer,.popup-overlay{left:50%;right:auto;width:548px;transform:translateX(-50%)
   </div>
 </div>
 
-<footer id="bagian-bawah">
-  <h2>Butuh yang lain? Chat aja!</h2>
-  <p>Admin fast respon • <a href="https://wa.me/6285181669909">Hubungi Admin Sekarang</a></p>
-  <p class="copyright">© 2026 LIX STORE</p>
-</footer>
-
 <script>
 const WA = "6285181669909";
 const $ = id => document.getElementById(id);
@@ -329,30 +373,67 @@ function tampilkanHalaman(id){
   if($(id)) $(id).classList.add("aktif");
   const tampil = id === "halaman-menu" ? "block" : "none";
   $("bagian-atas").style.display = tampil;
-  $("bagian-bawah").style.display = tampil;
+  const petaToolbar = {
+    "halaman-menu":"halaman-menu",
+    "halaman-jester":"halaman-menu",
+    "halaman-sender":"halaman-menu",
+    "halaman-informasi":"halaman-informasi",
+    "halaman-testimoni":"halaman-informasi",
+    "halaman-bantuan":"halaman-bantuan"
+  };
+  document.querySelectorAll(".toolbar button").forEach(tombol => {
+    tombol.classList.toggle(
+      "aktif",
+      tombol.dataset.halaman === petaToolbar[id]
+    );
+  });
+  const urutanToolbar = {
+    "halaman-menu":0,
+    "halaman-informasi":1,
+    "halaman-bantuan":2
+  };
+  const posisi = urutanToolbar[petaToolbar[id]] || 0;
+  $("toolbarIndicator").style.transform =
+    "translateX(" + (posisi * 100) + "%)";
   window.scrollTo({top:0});
+}
+function amanPush(id){
+  try{
+    if(!history.state || history.state.page !== id)
+      history.pushState({page:id},"","#" + id);
+  }catch(e){}
+}
+function amanReplace(id){
+  try{
+    history.replaceState({page:id},"","#" + id);
+  }catch(e){}
 }
 function bukaHalaman(id){
   tampilkanHalaman(id);
-  if(!history.state || history.state.page !== id) history.pushState({page:id},"","#" + id);
+  amanPush(id);
 }
 function kembaliKeMenu(){
-  if(history.state && history.state.page && history.state.page !== "halaman-menu") history.back();
+  let state = null;
+  try{ state = history.state; }catch(e){}
+  if(state && state.page && state.page !== "halaman-menu") history.back();
   else bukaHalaman("halaman-menu");
 }
-window.addEventListener("popstate", e => tampilkanHalaman((e.state && e.state.page) || "halaman-menu"));
+window.addEventListener("popstate", e =>
+  tampilkanHalaman((e.state && e.state.page) || "halaman-menu")
+);
 if(location.hash){
   const dariHash = location.hash.replace("#","");
   if($(dariHash)){
     tampilkanHalaman(dariHash);
-    history.replaceState({page:dariHash},"","#" + dariHash);
+    amanReplace(dariHash);
   }else{
-    history.replaceState({page:"halaman-menu"},"","#halaman-menu");
+    amanReplace("halaman-menu");
   }
-}else if(!history.state){
-  history.replaceState({page:"halaman-menu"},"","#halaman-menu");
 }else{
-  tampilkanHalaman(history.state.page);
+  let state = null;
+  try{ state = history.state; }catch(e){}
+  if(!state) amanReplace("halaman-menu");
+  else tampilkanHalaman(state.page);
 }
 
 /* ===== PRODUK JESTER ===== */
